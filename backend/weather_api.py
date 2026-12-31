@@ -1,15 +1,23 @@
 
+import streamlit as st
 import requests
 import os
 from dotenv import load_dotenv
 
-# Load API key from frontend .env file
+# Load local .env file
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENV_PATH = os.path.join(BASE_DIR, "frontend", ".env")
 
 load_dotenv(ENV_PATH)
 
+# Get API key from local environment or Streamlit Cloud Secrets
 API_KEY = os.getenv("OPENWEATHER_API_KEY")
+
+if not API_KEY:
+    try:
+        API_KEY = st.secrets.get("OPENWEATHER_API_KEY")
+    except Exception:
+        API_KEY = None
 
 BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 
@@ -17,7 +25,9 @@ BASE_URL = "https://api.openweathermap.org/data/2.5/weather"
 def get_current_weather(city):
 
     if not API_KEY:
-        return {"error": "OpenWeather API key not found. Check frontend/.env"}
+        return {
+            "error": "OpenWeather API key not found. Please configure Streamlit Secrets."
+        }
 
     try:
         params = {
@@ -26,10 +36,16 @@ def get_current_weather(city):
             "units": "metric"
         }
 
-        response = requests.get(BASE_URL, params=params, timeout=15)
+        response = requests.get(
+            BASE_URL,
+            params=params,
+            timeout=15
+        )
 
         if response.status_code == 404:
-            return {"error": "City not found. Please enter a valid city name."}
+            return {
+                "error": "City not found. Please enter a valid city name."
+            }
 
         response.raise_for_status()
 
@@ -50,10 +66,16 @@ def get_current_weather(city):
         return weather_info
 
     except requests.exceptions.Timeout:
-        return {"error": "Weather service timed out. Please try again."}
+        return {
+            "error": "Weather service timed out. Please try again."
+        }
 
     except requests.exceptions.RequestException:
-        return {"error": "Unable to connect to weather service. Check your internet connection."}
+        return {
+            "error": "Unable to connect to weather service. Check your internet connection."
+        }
 
     except (KeyError, ValueError):
-        return {"error": "Unexpected weather data received."}
+        return {
+            "error": "Unexpected weather data received."
+        }
