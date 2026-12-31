@@ -26,7 +26,7 @@ def get_current_weather(city):
 
     if not API_KEY:
         return {
-            "error": "OpenWeather API key not found. Please configure Streamlit Secrets."
+            "error": "OpenWeather API key not found. Check Streamlit Secrets."
         }
 
     try:
@@ -41,11 +41,6 @@ def get_current_weather(city):
             params=params,
             timeout=15
         )
-
-        if response.status_code == 404:
-            return {
-                "error": "City not found. Please enter a valid city name."
-            }
 
         response.raise_for_status()
 
@@ -65,14 +60,26 @@ def get_current_weather(city):
 
         return weather_info
 
+    except requests.exceptions.HTTPError:
+        try:
+            error_message = response.json().get(
+                "message", "Unknown API error"
+            )
+        except ValueError:
+            error_message = "Unknown API error"
+
+        return {
+            "error": f"OpenWeather API Error ({response.status_code}): {error_message}"
+        }
+
     except requests.exceptions.Timeout:
         return {
             "error": "Weather service timed out. Please try again."
         }
 
-    except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException as e:
         return {
-            "error": "Unable to connect to weather service. Check your internet connection."
+            "error": f"Connection Error: {str(e)}"
         }
 
     except (KeyError, ValueError):
