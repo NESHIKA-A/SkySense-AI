@@ -41,12 +41,12 @@ def get_weather_recommendation(temperature, humidity, wind_speed):
         )
 
     # Wind analysis
-    if wind_speed >= 40:
+    if wind_speed >= 10:
         recommendations.append(
             "Strong winds detected. Be careful outdoors."
         )
 
-    elif wind_speed >= 20:
+    elif wind_speed >= 5:
         recommendations.append(
             "Moderate winds. Secure lightweight outdoor objects."
         )

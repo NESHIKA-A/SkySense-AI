@@ -7,6 +7,7 @@ from datetime import datetime
 from io import BytesIO
 
 from backend.weather_api import get_current_weather
+from backend.database import get_weather_history
 
 from reportlab.lib.pagesizes import A4
 from reportlab.platypus import (
@@ -425,6 +426,47 @@ def render():
             "Select a city and click Generate Live Report "
             "to view its current weather information."
         )
+        # DATABASE HISTORICAL REPORTS
+
+    st.markdown("---")
+    st.markdown("### 🗄️ Historical Weather Reports")
+
+    history = get_weather_history()
+
+    if history:
+
+        history_df = pd.DataFrame(
+            history,
+            columns=[
+                "ID",
+                "City",
+                "Temperature (°C)",
+                "Humidity (%)",
+                "Wind Speed (m/s)",
+                "Recorded At"
+            ]
+        )
+
+        st.dataframe(
+            history_df,
+            width="stretch",
+            hide_index=True
+        )
+
+        st.download_button(
+            label="📥 Download Weather History CSV",
+            data=history_df.to_csv(index=False).encode("utf-8"),
+            file_name="SkySense_Weather_History.csv",
+            mime="text/csv",
+            width="stretch"
+        )
+
+        st.success(
+            f"{len(history_df)} historical records available."
+        )
+
+    else:
+        st.info("No historical weather records found.")
 
     # FOOTER
 

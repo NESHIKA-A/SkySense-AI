@@ -1,7 +1,12 @@
 import sqlite3
+from pathlib import Path
 
-DATABASE_NAME = "skysense.db"
+BASE_DIR = Path(__file__).resolve().parent.parent
 
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(exist_ok=True)
+
+DATABASE_NAME = DATA_DIR / "skysense.db"
 
 def get_connection():
     return sqlite3.connect(DATABASE_NAME)

@@ -9,7 +9,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 import streamlit as st
-
+from backend.database import create_table
 # Components
 from frontend.components.sidebar import load_sidebar
 
@@ -33,6 +33,9 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+# Initialize Database
+create_table()
 
 # ==============================
 # GLOBAL THEME SETTINGS

@@ -3,6 +3,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from backend.weather_api import get_current_weather
+from backend.database import get_weather_history
 
 
 def render():
@@ -315,6 +316,39 @@ def render():
             "Select cities and click Generate Live Analytics "
             "to view real-time weather statistics."
         )
+        # DATABASE WEATHER HISTORY
+
+    st.markdown("---")
+    st.subheader("🗄️ Saved Weather History")
+
+    history = get_weather_history()
+
+    if history:
+
+        history_df = pd.DataFrame(
+            history,
+            columns=[
+                "ID",
+                "City",
+                "Temperature (°C)",
+                "Humidity (%)",
+                "Wind Speed (m/s)",
+                "Recorded At"
+            ]
+        )
+
+        st.dataframe(
+            history_df,
+            width="stretch",
+            hide_index=True
+        )
+
+        st.success(
+            f"Total {len(history_df)} weather records saved in database."
+        )
+
+    else:
+        st.info("No weather history available yet.")
 
     st.caption(
         "SkySense AI | Real-Time Weather Intelligence Analytics"

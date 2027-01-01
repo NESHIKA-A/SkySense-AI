@@ -3,6 +3,7 @@ import streamlit as st
 import requests
 import os
 from dotenv import load_dotenv
+from backend.database import save_weather
 
 # Load local .env file
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,6 +58,16 @@ def get_current_weather(city):
             "icon": data["weather"][0]["icon"],
             "wind_speed": data["wind"]["speed"]
         }
+                # Save live weather data into database
+        try:
+            save_weather(
+                weather_info["city"],
+                weather_info["temperature"],
+                weather_info["humidity"],
+                weather_info["wind_speed"]
+            )
+        except Exception as e:
+            print("Database save error:", e)
 
         return weather_info
 

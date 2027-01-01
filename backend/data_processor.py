@@ -18,7 +18,15 @@ def calculate_average_temperature(data):
     if not data:
         return 0
 
-    average = sum(data) / len(data)
+    valid_data = [
+        value for value in data
+        if value is not None
+    ]
+
+    if not valid_data:
+        return 0
+
+    average = sum(valid_data) / len(valid_data)
 
     return round(average, 2)
 

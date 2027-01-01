@@ -8,7 +8,7 @@ def check_weather_alerts(temperature, humidity, wind_speed):
     if humidity >= 85:
         alerts.append("High Humidity Alert!")
 
-    if wind_speed >= 50:
+    if wind_speed >= 10:
         alerts.append("Strong Wind Alert!")
 
     if not alerts:
@@ -19,10 +19,10 @@ def check_weather_alerts(temperature, humidity, wind_speed):
 
 def get_alert_level(temperature, wind_speed):
 
-    if temperature >= 40 or wind_speed >= 50:
+    if temperature >= 40 or wind_speed >= 10:
         return "High"
 
-    elif temperature >= 35 or wind_speed >= 30:
+    elif temperature >= 35 or wind_speed >= 7:
         return "Medium"
 
     else:

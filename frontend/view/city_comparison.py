@@ -50,6 +50,7 @@ def render():
     cities = [
         "Chennai",
         "Coimbatore",
+        "Karur",
         "Bangalore",
         "Mumbai",
         "Delhi",
