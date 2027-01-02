@@ -196,6 +196,21 @@ SkySense-AI/
 │
 ├── .devcontainer/
 │
+├── assets/
+│   ├── fonts/
+│   ├── icons/
+│   ├── images/
+│   │   ├── home_dashboard.png
+│   │   ├── live_weather.png
+│   │   ├── ai_forecast.png
+│   │   ├── alerts.png
+│   │   ├── analytics.png
+│   │   ├── city_comparison.png
+│   │   ├── reports.png
+│   │   ├── settings.png
+│   │   └── weather_map.png
+│   └── logo/
+│
 ├── backend/
 │   ├── ai_engine.py
 │   ├── alert_service.py
@@ -204,13 +219,11 @@ SkySense-AI/
 │   └── weather_api.py
 │
 ├── data/
-│
 ├── frontend/
 │   ├── view/
 │   └── app.py
 │
 ├── styles/
-│
 ├── .gitignore
 ├── config.py
 ├── requirements.txt
